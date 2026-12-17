@@ -118,6 +118,18 @@ export default function Login({ onLoginSuccess }) {
           >
             {loading ? 'Signing in...' : 'Sign In to SettleFlow'}
           </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setEmail('shiv@gmail.com');
+              setPassword('123456');
+              setError('');
+            }}
+            className="h-10 w-full rounded-lg border border-[#1C2521]/14 bg-[#FBF9F4] text-xs font-medium text-[#1C2521] transition hover:bg-[#F4EFE6] cursor-pointer"
+          >
+            Use demo account (shiv@gmail.com)
+          </button>
         </form>
 
         <p className="mt-5 text-center text-[13px] text-[#5C6660]">

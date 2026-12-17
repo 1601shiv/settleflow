@@ -32,7 +32,7 @@ SettleFlow is a full-stack group expense manager that takes overlapping group ex
 cd backend
 ./mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"
 ```
-Demo login: `aarav@settleflow.dev` / `password123`
+Demo login: `shiv@gmail.com` / `123456`
 
 ### Backend (With PostgreSQL)
 ```bash

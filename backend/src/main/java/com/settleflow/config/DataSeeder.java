@@ -37,22 +37,29 @@ public class DataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (userRepository.count() > 0) return;
+        if (userRepository.existsByEmailIgnoreCase("shiv@gmail.com")) {
+            return;
+        }
 
-        String passwordHash = passwordEncoder.encode("password123");
-        User aarav = userRepository.save(new User("Aarav", "aarav@settleflow.dev", passwordHash, "aarav@okicici"));
-        User diya = userRepository.save(new User("Diya", "diya@settleflow.dev", passwordHash, "diya@okhdfcbank"));
-        User kabir = userRepository.save(new User("Kabir", "kabir@settleflow.dev", passwordHash, "kabir@okaxis"));
-        User meera = userRepository.save(new User("Meera", "meera@settleflow.dev", passwordHash, "meera@ybl"));
+        String demoHash = passwordEncoder.encode("123456");
+        User shiv = userRepository.save(new User("Shiv", "shiv@gmail.com", demoHash, "shiv@okicici"));
+        User diya = getOrCreate("Diya", "diya@settleflow.dev", demoHash, "diya@okhdfcbank");
+        User kabir = getOrCreate("Kabir", "kabir@settleflow.dev", demoHash, "kabir@okaxis");
+        User meera = getOrCreate("Meera", "meera@settleflow.dev", demoHash, "meera@ybl");
 
-        ExpenseGroup trip = new ExpenseGroup("Goa Trip", aarav);
-        trip.getMembers().addAll(List.of(aarav, diya, kabir, meera));
+        ExpenseGroup trip = new ExpenseGroup("Goa Trip", shiv);
+        trip.getMembers().addAll(List.of(shiv, diya, kabir, meera));
         trip = groupRepository.save(trip);
 
-        addSampleExpense(trip.getId(), aarav, "Hotel Stay", "8000.00");
+        addSampleExpense(trip.getId(), shiv, "Hotel Stay", "8000.00");
         addSampleExpense(trip.getId(), diya, "Scooter Rental", "2000.00");
         addSampleExpense(trip.getId(), kabir, "Beach Dinner", "3200.00");
         addSampleExpense(trip.getId(), meera, "Cab & Fuel", "1600.00");
+    }
+
+    private User getOrCreate(String name, String email, String passwordHash, String upiId) {
+        return userRepository.findByEmailIgnoreCase(email)
+                .orElseGet(() -> userRepository.save(new User(name, email, passwordHash, upiId)));
     }
 
     private void addSampleExpense(Long groupId, User paidBy, String desc, String amount) {
