@@ -67,6 +67,7 @@ public class SecurityConfig {
         List<String> patterns = new java.util.ArrayList<>(Arrays.asList(allowedOrigins.split(",")));
         patterns.add("http://localhost:*");
         patterns.add("http://127.0.0.1:*");
+        patterns.add("https://*.up.railway.app");
         config.setAllowedOriginPatterns(patterns);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
