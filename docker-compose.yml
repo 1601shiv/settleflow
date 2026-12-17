@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: settleflow-postgres
+    environment:
+      POSTGRES_DB: settleflow
+      POSTGRES_USER: settleflow
+      POSTGRES_PASSWORD: settleflow_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - settleflow_pgdata:/var/lib/postgresql/data
+
+volumes:
+  settleflow_pgdata:

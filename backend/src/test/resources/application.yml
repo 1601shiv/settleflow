@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:settleflow_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: dGVzdC1zZWNyZXQta2V5LWZvci1zZXR0bGVmbG93LWp1bml0LXRlc3RzLTIwMjY=
+    expiration-ms: 3600000
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000
+  seed:
+    enabled: false
